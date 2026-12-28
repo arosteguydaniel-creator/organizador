@@ -33,6 +33,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     --slate:#3E5C76;
     --olive:#6E7F3F;
     --danger:#B5533C;
+    --field:#fff;
+    --font-display:'Fraunces', serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
     --radius:10px;
     --shadow:0 1px 0 rgba(31,42,51,0.06), 0 8px 20px -12px rgba(31,42,51,0.25);
   }
@@ -40,15 +44,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   html,body{margin:0;padding:0;}
   body{
     background:
-      repeating-linear-gradient(180deg, transparent 0 39px, rgba(31,42,51,0.035) 39px 40px),
+      repeating-linear-gradient(180deg, transparent 0 39px, color-mix(in srgb, var(--ink) 3.5%, transparent) 39px 40px),
       var(--paper);
     color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font-body);
     min-height:100vh;
     -webkit-font-smoothing:antialiased;
   }
-  .display{font-family:'Fraunces', serif;}
-  .mono{font-family:'IBM Plex Mono', monospace;}
+  .display{font-family:var(--font-display);}
+  .mono{font-family:var(--font-mono);}
 
   a{color:inherit;}
   button{font-family:inherit;}
@@ -73,7 +77,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .setup-card .stamp{
     display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font-mono);
     font-size:11px;
     letter-spacing:.14em;
     text-transform:uppercase;
@@ -99,8 +103,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     padding:12px 14px;
     border:1px solid var(--line);
     border-radius:8px;
-    background:#fff;
-    font-family:'IBM Plex Mono', monospace;
+    background:var(--field);
+    font-family:var(--font-mono);
     font-size:15px;
     color:var(--ink);
     margin-bottom:12px;
@@ -118,7 +122,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     letter-spacing:.02em;
     cursor:pointer;
   }
-  .btn:hover{background:#33414d;}
+  .btn:hover{background:color-mix(in srgb, var(--ink) 85%, var(--paper));}
   .setup-note{
     margin-top:16px;
     font-size:12px;
@@ -139,13 +143,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .brand{display:flex; align-items:baseline; gap:10px;}
   .brand h1{font-size:22px; margin:0; font-weight:600;}
-  .brand .tagline{font-size:12px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace;}
+  .brand .tagline{font-size:12px; color:var(--ink-soft); font-family:var(--font-mono);}
   .sync-status{
     display:flex; align-items:center; gap:10px;
     font-size:12px; color:var(--ink-soft);
   }
   .sync-code-badge{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font-mono);
     border:1px solid var(--line);
     background:var(--paper-dim);
     padding:4px 9px;
@@ -202,7 +206,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     font-weight:500;
   }
   .cat-tab .dot{width:9px;height:9px;border-radius:50%; flex-shrink:0;}
-  .cat-tab .name{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:'Fraunces',serif; font-weight:500;}
+  .cat-tab .name{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:var(--font-display); font-weight:500;}
   .cat-tab .del{
     opacity:0; border:none; background:none; color:var(--ink-soft); cursor:pointer; font-size:14px; line-height:1; padding:2px;
   }
@@ -279,7 +283,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     padding:11px 13px;
     border:1px solid var(--line);
     border-radius:8px;
-    background:#fff;
+    background:var(--field);
     font-size:14px;
   }
   .add-objective button{
@@ -292,7 +296,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     cursor:pointer;
     font-size:13px;
   }
-  .add-objective button:hover{background:#33414d;}
+  .add-objective button:hover{background:color-mix(in srgb, var(--ink) 85%, var(--paper));}
 
   .filter-row{
     display:flex;
@@ -333,7 +337,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     margin-top:18px;
   }
   .urgent-item{
-    background:rgba(255,255,255,0.45);
+    background:color-mix(in srgb, var(--field) 45%, transparent);
     border:1px solid var(--line);
     border-radius:12px;
     padding:12px 14px;
@@ -392,7 +396,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .objective-title{
     flex:1;
     min-width:0;
-    font-family:'Fraunces',serif;
+    font-family:var(--font-display);
     font-size:17px;
     font-weight:500;
     overflow:hidden;
@@ -401,7 +405,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .objective-title.done{color:var(--ink-soft); text-decoration:line-through;}
   .obj-frac{
-    font-family:'IBM Plex Mono',monospace;
+    font-family:var(--font-mono);
     font-size:12px;
     color:var(--ink-soft);
     flex-shrink:0;
@@ -450,15 +454,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     transition:background-color .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
   .task-row.task-row--urgent{
-    background:rgba(181, 83, 60, 0.06);
-    border-color:rgba(181, 83, 60, 0.2);
+    background:color-mix(in srgb, var(--danger) 6%, transparent);
+    border-color:color-mix(in srgb, var(--danger) 20%, transparent);
   }
   .task-row.task-row--focus{
-    background:rgba(200, 150, 30, 0.08);
-    border:1px solid rgba(200, 150, 30, 0.45);
+    background:color-mix(in srgb, var(--gold) 8%, transparent);
+    border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
     padding-left:8px;
     padding-right:8px;
-    box-shadow:0 0 0 1px rgba(200, 150, 30, 0.12);
+    box-shadow:0 0 0 1px color-mix(in srgb, var(--gold) 12%, transparent);
   }
   .task-row input[type=checkbox]{
     width:17px; height:17px;
@@ -490,7 +494,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     cursor:pointer;
   }
   .urgent-badge{
-    background:rgba(181, 83, 60, 0.12);
+    background:color-mix(in srgb, var(--danger) 12%, transparent);
     color:var(--danger);
     padding:5px 8px;
   }
@@ -554,7 +558,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   .inbox-panel,
   .board-panel{
-    background:rgba(255,255,255,0.28);
+    background:color-mix(in srgb, var(--field) 28%, transparent);
     border:1px solid var(--line);
     border-radius:16px;
     box-shadow:var(--shadow);
@@ -595,7 +599,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     width:100%;
     border:1px solid var(--line);
     border-radius:10px;
-    background:#fff;
+    background:var(--field);
     padding:10px 12px;
     color:var(--ink);
   }
@@ -622,7 +626,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     justify-content:space-between;
     gap:12px;
     align-items:center;
-    background:rgba(255,255,255,0.45);
+    background:color-mix(in srgb, var(--field) 45%, transparent);
     border:1px solid var(--line);
     border-radius:12px;
     padding:12px 14px;
@@ -647,7 +651,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .inbox-actions select{
     border:1px solid var(--line);
     border-radius:8px;
-    background:#fff;
+    background:var(--field);
     color:var(--ink);
     padding:8px 10px;
   }
@@ -667,7 +671,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     gap:16px;
   }
   .board-column{
-    background:rgba(255,255,255,0.26);
+    background:color-mix(in srgb, var(--field) 26%, transparent);
     border:1px solid var(--line);
     border-radius:16px;
     min-height:300px;
@@ -704,17 +708,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     gap:10px;
   }
   .board-card{
-    background:#fff;
+    background:var(--field);
     border:1px solid var(--line);
     border-radius:12px;
-    box-shadow:0 6px 12px -10px rgba(31,42,51,0.3);
+    box-shadow:0 6px 12px -10px color-mix(in srgb, var(--ink) 30%, transparent);
     padding:12px;
     display:grid;
     gap:8px;
   }
   .board-card.urgent{
-    border-color:rgba(181,83,60,0.5);
-    background:rgba(181,83,60,0.04);
+    border-color:color-mix(in srgb, var(--danger) 50%, transparent);
+    background:color-mix(in srgb, var(--danger) 4%, transparent);
   }
   .board-card-top{
     display:flex;
@@ -731,11 +735,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     font-weight:700;
     letter-spacing:.06em;
     text-transform:uppercase;
-    background:rgba(47,111,107,0.1);
+    background:color-mix(in srgb, var(--teal) 10%, transparent);
     color:var(--teal);
   }
   .board-card-tag.urgent{
-    background:rgba(181,83,60,0.12);
+    background:color-mix(in srgb, var(--danger) 12%, transparent);
     color:var(--danger);
   }
   .board-card-title{
@@ -766,7 +770,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     width:100%;
     border:1px solid var(--line);
     border-radius:8px;
-    background:#fff;
+    background:var(--field);
     color:var(--ink);
     padding:8px 10px;
   }
@@ -777,7 +781,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     flex:1;
     overflow:auto;
     padding:30px 24px 40px;
-    background:linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0));
+    background:linear-gradient(180deg, color-mix(in srgb, var(--field) 12%, transparent), color-mix(in srgb, var(--field) 0%, transparent));
   }
   .chart-shell{
     width:100%;
@@ -813,9 +817,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .chart-category{
     --cat-accent: var(--gold);
-    border:1px solid rgba(30,41,51,0.12);
+    border:1px solid color-mix(in srgb, var(--ink) 12%, transparent);
     border-radius:16px;
-    background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+    background:linear-gradient(180deg, color-mix(in srgb, var(--field) 90%, transparent), color-mix(in srgb, var(--field) 70%, transparent));
     box-shadow:0 12px 22px -18px rgba(15,23,42,0.35);
     overflow:hidden;
     transition:transform .16s ease, box-shadow .16s ease;
@@ -858,9 +862,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     padding:10px 10px 12px;
   }
   .chart-objective{
-    border:1px solid rgba(30,41,51,0.12);
+    border:1px solid color-mix(in srgb, var(--ink) 12%, transparent);
     border-radius:12px;
-    background:rgba(255,255,255,0.62);
+    background:color-mix(in srgb, var(--field) 62%, transparent);
     overflow:hidden;
   }
   .chart-objective-head{
@@ -885,7 +889,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   .chart-objective-head .count{
     font-size:10px;
-    background:rgba(28,37,45,0.08);
+    background:color-mix(in srgb, var(--ink) 8%, transparent);
     border-radius:999px;
     padding:3px 7px;
     color:var(--ink-soft);
@@ -900,9 +904,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   .chart-task{
     display:block;
     width:100%;
-    border:1px solid rgba(28,37,45,0.18);
+    border:1px solid color-mix(in srgb, var(--ink) 18%, transparent);
     border-radius:9px;
-    background:rgba(255,255,255,0.82);
+    background:color-mix(in srgb, var(--field) 82%, transparent);
     color:var(--ink);
     font:inherit;
     font-size:11.5px;
@@ -914,8 +918,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     overflow-wrap:anywhere;
   }
   .chart-task.urgent{
-    background:rgba(181,83,60,0.08);
-    border-color:rgba(181,83,60,0.4);
+    background:color-mix(in srgb, var(--danger) 8%, transparent);
+    border-color:color-mix(in srgb, var(--danger) 40%, transparent);
   }
   .chart-task.done{
     background:rgba(22, 101, 52, 0.06);
@@ -927,9 +931,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     align-items:center;
     gap:8px;
     width:100%;
-    border:1px solid rgba(28,37,45,0.18);
+    border:1px solid color-mix(in srgb, var(--ink) 18%, transparent);
     border-radius:9px;
-    background:rgba(255,255,255,0.82);
+    background:color-mix(in srgb, var(--field) 82%, transparent);
     padding:6px 8px;
   }
   .chart-task-input{
@@ -949,8 +953,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     gap:4px;
   }
   .chart-task-actions button{
-    border:1px solid rgba(28,37,45,0.18);
-    background:#fff;
+    border:1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    background:var(--field);
     color:var(--ink);
     border-radius:6px;
     width:22px;
@@ -975,7 +979,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     border-top:1px solid var(--line);
     font-size:11.5px;
     color:var(--ink-soft);
-    font-family:'IBM Plex Mono',monospace;
+    font-family:var(--font-mono);
     display:flex;
     justify-content:space-between;
   }
@@ -1022,9 +1026,145 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
   }
+
+  /* ---------- Estilo: colores y letras ---------- */
+  input, textarea, select{color:var(--ink); font-family:inherit;}
+  ::placeholder{color:var(--ink-soft); opacity:1;}
+  .style-btn{
+    border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink);
+    font-size:12px; font-weight:600; padding:7px 13px; cursor:pointer;
+  }
+  #style-dialog{
+    width:min(460px, calc(100vw - 24px)); max-height:min(86vh, 720px); overflow:auto;
+    padding:22px; border:1px solid var(--line); border-radius:16px;
+    background:var(--paper); color:var(--ink); box-shadow:0 24px 60px -20px rgba(0,0,0,.45);
+  }
+  #style-dialog::backdrop{background:rgba(0,0,0,.25);}
+  #style-dialog h2{margin:0; font-size:22px; font-weight:600;}
+  #style-dialog h3{margin:20px 0 10px; font-size:13px; font-weight:600; color:var(--ink-soft);}
+  .style-grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;}
+  .style-opt{
+    display:flex; align-items:center; gap:10px; min-height:48px; padding:8px 12px;
+    border:1px solid var(--line); border-radius:10px; background:var(--field); color:var(--ink);
+    font-size:14px; text-align:left; cursor:pointer;
+  }
+  .style-opt[aria-pressed="true"]{border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-weight:600;}
+  .style-opt.font{font-size:17px;}
+  .swatch{display:flex; flex-shrink:0; border-radius:6px; overflow:hidden; border:1px solid var(--line);}
+  .swatch i{width:12px; height:24px;}
+  .style-foot{margin:18px 0 0; display:flex; align-items:center; gap:14px;}
+  .style-foot p{flex:1; margin:0; font-size:12px; line-height:1.45; color:var(--ink-soft);}
+  .style-foot .btn{width:auto; padding:11px 20px;}
 </style>
+<script>
+// Estilo elegido (se guarda en cada dispositivo, no toca las tareas)
+(function(){
+  "use strict";
+  const V = ['paper','paper-dim','ink','ink-soft','line','field','gold','teal','rust','plum','slate','olive','danger'];
+  const THEMES = {
+    papel:   {n:'Papel',   c:['#EEEBE2','#E2DECF','#1F2A33','#5B6672','#C9C2AE','#FFFFFF','#C8961E','#2F6F6B','#B5533C','#6B4E71','#3E5C76','#6E7F3F','#B5533C']},
+    mar:     {n:'Mar',     c:['#E6F1F5','#D2E4EB','#12303F','#456272','#A9C6D2','#FFFFFF','#B7791F','#0E7C86','#C2553F','#5C5A9E','#1F6391','#4B7F5B','#B8432F']},
+    bosque:  {n:'Bosque',  c:['#E9F0E4','#D7E3CF','#1E3326','#4F6555','#B3C6A9','#FFFFFF','#A87B16','#2E7050','#A9512F','#73506B','#3D6470','#5F7A2B','#A9432F']},
+    cereza:  {n:'Cereza',  c:['#FBEBEF','#F5D9E0','#451A2B','#7E5262','#E3B7C4','#FFFFFF','#B87420','#3B7A78','#C43C5E','#8A4483','#55649B','#75803A','#BF2F4C']},
+    lavanda: {n:'Lavanda', c:['#EFECF9','#E0DAF2','#2A2347','#625A80','#C5BCE2','#FFFFFF','#AD7A1C','#2F7480','#B84F62','#7647A8','#4A5DA8','#67793E','#B03A54']},
+    sol:     {n:'Sol',     c:['#FFF3D1','#FBE5AC','#40290A','#785C30','#E3C67F','#FFFFFF','#B87400','#2B7568','#C64F1C','#84496A','#3E6386','#6C7A1E','#BC3D17']},
+    noche:   {n:'Noche',   dark:1, c:['#18202B','#222D3B','#E9EEF5','#A3B0C0','#3A4859','#253140','#B8861F','#35908A','#C9654C','#9670A3','#5583AC','#7E9148','#F08A70']},
+    neon:    {n:'Neón',    dark:1, c:['#150F26','#211838','#F5EEFF','#B7A8D6','#47366E','#251B40','#B98500','#0B9C93','#E0482F','#D1369F','#3F74F0','#5E9A1C','#FF7B8F']}
+  };
+  const FONTS = {
+    clasica:  {n:'Clásica',   d:"'Fraunces', serif",        b:"'IBM Plex Sans', sans-serif"},
+    moderna:  {n:'Moderna',   d:"'Poppins', sans-serif",    b:"'Poppins', sans-serif",    g:'Poppins:wght@400;500;600;700'},
+    redonda:  {n:'Redondita', d:"'Fredoka', sans-serif",    b:"'Nunito', sans-serif",     g:'Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700'},
+    cuaderno: {n:'A mano',    d:"'Patrick Hand', cursive",  b:"'Patrick Hand', cursive",  g:'Patrick+Hand'},
+    libro:    {n:'Libro',     d:"'Lora', serif",            b:"'Lora', serif",            g:'Lora:wght@400;500;600;700'},
+    maquina:  {n:'Máquina',   d:"'Courier Prime', monospace", b:"'Courier Prime', monospace", g:'Courier+Prime:wght@400;700'}
+  };
+  const KEY = 'organizador-estilo';
+  const root = document.documentElement;
+  let cur = {theme:'papel', font:'clasica'};
+  try{ cur = Object.assign(cur, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+  if (!Object.hasOwn(THEMES, cur.theme)) cur.theme = 'papel';
+  if (!Object.hasOwn(FONTS, cur.font)) cur.font = 'clasica';
+
+  const loaded = {};
+  function loadFont(k){
+    const f = FONTS[k];
+    if (!f.g || loaded[k]) return;
+    loaded[k] = true;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + f.g + '&display=swap';
+    document.head.appendChild(l);
+  }
+  function apply(){
+    const t = THEMES[cur.theme], f = FONTS[cur.font];
+    V.forEach((v, i) => root.style.setProperty('--' + v, t.c[i]));
+    root.style.colorScheme = t.dark ? 'dark' : 'light';
+    root.style.setProperty('--font-display', f.d);
+    root.style.setProperty('--font-body', f.b);
+    loadFont(cur.font);
+  }
+  apply();
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dlg = document.getElementById('style-dialog');
+    function fill(boxId, items, prop, make){
+      const box = document.getElementById(boxId);
+      Object.keys(items).forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'style-opt ' + prop;
+        b.dataset.key = k;
+        make(b, items[k]);
+        b.addEventListener('click', () => {
+          cur[prop] = k;
+          apply(); mark();
+          try{ localStorage.setItem(KEY, JSON.stringify(cur)); }catch(e){}
+        });
+        box.appendChild(b);
+      });
+    }
+    function mark(){
+      dlg.querySelectorAll('.style-opt').forEach(b => {
+        const prop = b.classList.contains('theme') ? 'theme' : 'font';
+        b.setAttribute('aria-pressed', String(cur[prop] === b.dataset.key));
+      });
+    }
+    fill('theme-grid', THEMES, 'theme', (b, t) => {
+      const sw = document.createElement('span');
+      sw.className = 'swatch';
+      [0, 2, 8, 10].forEach(i => { const x = document.createElement('i'); x.style.background = t.c[i]; sw.appendChild(x); });
+      b.append(sw, t.n);
+    });
+    fill('font-grid', FONTS, 'font', (b, f) => { b.style.fontFamily = f.d; b.textContent = f.n; });
+    mark();
+    document.getElementById('style-btn').addEventListener('click', () => {
+      Object.keys(FONTS).forEach(loadFont);
+      dlg.showModal();
+    });
+    document.getElementById('style-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) {
+      const q = dlg.getBoundingClientRect();
+      if (e.clientX < q.left || e.clientX > q.right || e.clientY < q.top || e.clientY > q.bottom) dlg.close();
+    }});
+  });
+})();
+</script>
 </head>
 <body>
+
+<dialog id="style-dialog" aria-labelledby="style-title">
+  <h2 class="display" id="style-title">Estilo</h2>
+  <h3>Colores</h3>
+  <div class="style-grid" id="theme-grid"></div>
+  <h3>Tipo de letra</h3>
+  <div class="style-grid" id="font-grid"></div>
+  <div class="style-foot">
+    <p>Se guarda en este dispositivo.</p>
+    <button class="btn" id="style-close" type="button">Listo</button>
+  </div>
+</dialog>
+
 
 <!-- ===== Pantalla de configuración de sincronización ===== -->
 <div id="setup">
@@ -1050,6 +1190,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <button id="view-list-btn" class="active">Lista</button>
         <button id="view-chart-btn">Organigrama</button>
       </div>
+      <button class="style-btn" id="style-btn">🎨 Estilo</button>
       <span>código:</span>
       <span class="sync-code-badge" id="code-badge"></span>
       <span id="status-text">—</span>
